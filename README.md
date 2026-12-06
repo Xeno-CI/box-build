@@ -35,6 +35,10 @@ jobs:
           command: test
 ```
 
+## Versions
+
+`@v1` is a moving tag that only gets backward-compatible changes; pin a full commit SHA (`Xeno-CI/box-build@<sha>`) if you want an exact build. Each release pins one box CLI version and checks its sha256 before running it.
+
 ## Inputs
 
 | input | default | |

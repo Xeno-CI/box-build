@@ -13,9 +13,28 @@ case "$BOX_CI_COMMAND" in
   *) say "command is test, build or ship (got: $BOX_CI_COMMAND)"; exit 2 ;;
 esac
 
-if ! command -v box >/dev/null 2>&1; then
-  curl -fsSL "${BOX_API%/api}/install.sh" | sh >&2
+BOX_CLI_VERSION=0.1.53
+BOX_CLI_TGZ_SHA256=02b4e926d324121f09eb45ff7e7a5b9b64a7e02c32c94baf17d02e2729b6ebe2
+
+install_box() {
+  local os cpu dir tgz
+  case "$(uname -s)" in Linux) os=linux ;; Darwin) os=darwin ;; *) say "box runs on Linux and macOS runners (got $(uname -s))"; exit 2 ;; esac
+  case "$(uname -m)" in x86_64|amd64) cpu=x86_64 ;; arm64|aarch64) cpu=arm64 ;; *) say "box runs on x64 and arm64 (got $(uname -m))"; exit 2 ;; esac
+  dir="$RUNNER_TEMP/box-cli-$BOX_CLI_VERSION"
+  tgz="$dir/box.tgz"
+  mkdir -p "$dir" "$HOME/.local/bin"
+  curl -fsSL --retry 3 "https://registry.npmjs.org/@xenoci/box/-/box-$BOX_CLI_VERSION.tgz" -o "$tgz"
+  if ! echo "$BOX_CLI_TGZ_SHA256  $tgz" | sha256sum -c --status 2>/dev/null && ! echo "$BOX_CLI_TGZ_SHA256  $tgz" | shasum -a 256 -c --status 2>/dev/null; then
+    say "the box $BOX_CLI_VERSION package does not match its pinned sha256; not running it"
+    exit 3
+  fi
+  tar -xzf "$tgz" -C "$dir" "package/vendor/box-$os-$cpu"
+  install -m 755 "$dir/package/vendor/box-$os-$cpu" "$HOME/.local/bin/box"
   export PATH="$HOME/.local/bin:$PATH"
+}
+
+if ! command -v box >/dev/null 2>&1; then
+  install_box
 fi
 
 BOX_TOKEN="$(box ci oidc --account "$BOX_CI_ACCOUNT")"
