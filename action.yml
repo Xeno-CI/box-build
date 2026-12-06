@@ -1,0 +1,62 @@
+name: box build
+description: Build, test or ship the iOS app on a XenoCI Mac with no API key. GitHub's OIDC token proves the run; Linux jobs stay as they are.
+branding:
+  icon: box
+  color: gray-dark
+inputs:
+  account:
+    description: The box account (its GitHub login) that pays. The repository must be connected with `box ci connect OWNER/NAME`.
+    required: true
+  command:
+    description: "test (default), build, or ship (TestFlight; push, tag, schedule or manual runs only)"
+    required: false
+    default: test
+  path:
+    description: The app folder inside the repository.
+    required: false
+    default: .
+  workspace:
+    description: The .xcworkspace or .xcodeproj inside the app folder (default the only one).
+    required: false
+  scheme:
+    description: The Xcode scheme (default found on the Mac).
+    required: false
+  xcode:
+    description: The Xcode version, e.g. "26.1" (default the Mac's default).
+    required: false
+  wait:
+    description: "true (default): the step ends with the Mac job's result. false: it only submits, and the step fails so a submission never reads as a pass."
+    required: false
+    default: "true"
+  api:
+    description: The box API address.
+    required: false
+    default: https://xenoci.com/api
+outputs:
+  job:
+    description: The box job id.
+    value: ${{ steps.run.outputs.job }}
+  billed-seconds:
+    description: Mac seconds billed for the job.
+    value: ${{ steps.run.outputs.billed_seconds }}
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        BOX_API: ${{ inputs.api }}
+        BOX_CI_ACCOUNT: ${{ inputs.account }}
+        BOX_CI_COMMAND: ${{ inputs.command }}
+        BOX_CI_PATH: ${{ inputs.path }}
+        BOX_CI_WORKSPACE: ${{ inputs.workspace }}
+        BOX_CI_SCHEME: ${{ inputs.scheme }}
+        BOX_CI_XCODE: ${{ inputs.xcode }}
+        BOX_CI_WAIT: ${{ inputs.wait }}
+      run: bash "$GITHUB_ACTION_PATH/run.sh"
+    - if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: box-${{ github.job }}-${{ github.run_attempt }}
+        path: ${{ inputs.path }}/.box/out
+        if-no-files-found: ignore
