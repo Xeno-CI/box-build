@@ -13,8 +13,8 @@ case "$BOX_CI_COMMAND" in
   *) say "command is test, build or ship (got: $BOX_CI_COMMAND)"; exit 2 ;;
 esac
 
-BOX_CLI_VERSION=0.1.55
-BOX_CLI_TGZ_SHA256=3c0af093a01436aea213f52ecd09fa52e0e2d093ab710bdf963d694b285391f8
+BOX_CLI_VERSION=0.1.57
+BOX_CLI_TGZ_SHA256=a12842985c48cabd9052ad39b01d5b9c4eef79ad824fe3847820199370591e9c
 
 install_box() {
   local os cpu dir tgz
@@ -79,6 +79,7 @@ amount="$(jq -r '.amount_usd // empty' <<<"${result:-null}")"
   echo "| job | Mac seconds | cost (USD) | exit |"
   echo "|---|---|---|---|"
   echo "| ${job:--} | ${billed:-0} | ${amount:--} | $rc |"
+  [ -z "$job" ] || { echo; echo "Logs and outputs stay with the box job: \`box results $job\`"; }
 } >> "$GITHUB_STEP_SUMMARY"
 
 if [ "$BOX_CI_WAIT" != "true" ]; then

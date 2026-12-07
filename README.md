@@ -59,5 +59,6 @@ jobs:
 - Only the files that changed since the last run are uploaded, and dependency caches (SwiftPM, CocoaPods,
   DerivedData, node_modules) stay on the Mac for the repository.
 - A new push cancels the previous run through `concurrency`. Each run's Mac seconds and cost are in the job summary.
-- A failed build shows its first error line as an annotation; logs and outputs are uploaded as a workflow artifact.
+- A failed build shows its first error line as an annotation. Logs and outputs stay with the box job, not in GitHub's
+  artifact storage: the job summary names the job, and `box results <job>` downloads them.
   A job that fails on box's side is run once more and is not charged.
