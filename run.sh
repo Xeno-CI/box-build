@@ -13,8 +13,8 @@ case "$BOX_CI_COMMAND" in
   *) say "command is test, build or ship (got: $BOX_CI_COMMAND)"; exit 2 ;;
 esac
 
-BOX_CLI_VERSION=0.1.53
-BOX_CLI_TGZ_SHA256=02b4e926d324121f09eb45ff7e7a5b9b64a7e02c32c94baf17d02e2729b6ebe2
+BOX_CLI_VERSION=0.1.55
+BOX_CLI_TGZ_SHA256=3c0af093a01436aea213f52ecd09fa52e0e2d093ab710bdf963d694b285391f8
 
 install_box() {
   local os cpu dir tgz
