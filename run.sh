@@ -79,6 +79,7 @@ amount="$(jq -r '.amount_usd // empty' <<<"${result:-null}")"
   echo "| job | Mac seconds | cost (USD) | exit |"
   echo "|---|---|---|---|"
   echo "| ${job:--} | ${billed:-0} | ${amount:--} | $rc |"
+  [ -z "$job" ] || { echo; echo "Logs and outputs stay with the box job: \`box results $job\`"; }
 } >> "$GITHUB_STEP_SUMMARY"
 
 if [ "$BOX_CI_WAIT" != "true" ]; then
