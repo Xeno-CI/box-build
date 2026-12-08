@@ -2,7 +2,7 @@
 
 Run the iOS step of your GitHub Actions workflow on a XenoCI Mac. No API key, no GitHub App, no runner to register:
 GitHub's OIDC token proves which repository, workflow and ref the run comes from, and box checks it against the
-repositories you connected. Linux jobs stay as they are; only the Mac (iOS) step runs on box.
+repositories connected to your GitHub organization, and the organization pays. Personal repositories are not supported. Linux jobs stay as they are; only the Mac (iOS) step runs on box.
 
 ## Set up
 
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: Xeno-CI/box-build@v1
         with:
-          account: YOUR_BOX_LOGIN
+          account: YOUR_ORG
           command: test
 ```
 
@@ -43,7 +43,7 @@ jobs:
 
 | input | default | |
 |---|---|---|
-| `account` | | The box account that pays; the repository must be connected to it. |
+| `account` | | Your GitHub organization's login. The organization that owns the repository pays. |
 | `command` | `test` | `test` or `build` on a simulator, or `ship` to TestFlight. |
 | `path` | `.` | The app folder. |
 | `workspace` | | The `.xcworkspace` or `.xcodeproj`. |
@@ -60,5 +60,5 @@ jobs:
   DerivedData, node_modules) stay on the Mac for the repository.
 - A new push cancels the previous run through `concurrency`. Each run's Mac seconds and cost are in the job summary.
 - A failed build shows its first error line as an annotation. Logs and outputs stay with the box job, not in GitHub's
-  artifact storage: the job summary names the job, and `box results <job>` downloads them.
+  artifact storage: the job summary names the job, and `box results <job>` fetches them.
   A job that fails on box's side is run once more and is not charged.
