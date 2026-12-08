@@ -56,12 +56,21 @@ run_once() {
   return "$rc"
 }
 
+box_error() { jq -c 'select(.ok == false and .status != null)' "$out" 2>/dev/null | tail -1; }
+
 rc=0
 run_once || rc=$?
 if [ "$rc" = 3 ]; then
-  say "the Mac job ended on box's side; running it once more (a job that failed on our side is not charged)"
-  rc=0
-  run_once || rc=$?
+  refused="$(box_error)"
+  status="$(jq -r '.status // empty' <<<"${refused:-null}")"
+  if [ -n "$refused" ] && [ "${status:-0}" -lt 500 ]; then
+    say "box refused the job ($(jq -r '.code' <<<"$refused"), HTTP $status): $(jq -r '.error' <<<"$refused")"
+    echo "::error title=box refused the job::$(jq -r '.error' <<<"$refused")"
+  else
+    say "the Mac job ended on box's side; running it once more (a job that failed on our side is not charged)"
+    rc=0
+    run_once || rc=$?
+  fi
 fi
 
 result="$(jq -c 'select(.t == "result")' "$out" 2>/dev/null | tail -1)"
