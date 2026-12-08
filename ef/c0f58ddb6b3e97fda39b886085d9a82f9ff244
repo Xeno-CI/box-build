@@ -1,0 +1,14 @@
+run.sh
+  h_e90f0321dd544b 59-60,64-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "efc0f58ddb6b3e97fda39b886085d9a82f9ff244",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
