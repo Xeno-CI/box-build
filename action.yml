@@ -1,5 +1,5 @@
 name: box build
-description: Build, test or ship the iOS app on a XenoCI Mac with no API key. GitHub's OIDC token proves the run; Linux jobs stay as they are.
+description: Build, test or ship the iOS app on a XenoBox Mac with no API key. GitHub's OIDC token proves the run; Linux jobs stay as they are.
 branding:
   icon: box
   color: gray-dark

@@ -1,6 +1,6 @@
 # box build
 
-Run the iOS step of your GitHub Actions workflow on a XenoCI Mac. No API key, no GitHub App, no runner to register:
+Run the iOS step of your GitHub Actions workflow on a XenoBox Mac. No API key, no GitHub App, no runner to register:
 GitHub's OIDC token proves which repository, workflow and ref the run comes from, and box checks it against the
 repositories connected to your GitHub organization, and the organization pays. Personal repositories are not supported. Linux jobs stay as they are; only the Mac (iOS) step runs on box.
 
