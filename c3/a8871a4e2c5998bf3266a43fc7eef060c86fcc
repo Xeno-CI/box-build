@@ -1,0 +1,16 @@
+README.md
+  h_e90f0321dd544b 3
+action.yml
+  h_e90f0321dd544b 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c3a8871a4e2c5998bf3266a43fc7eef060c86fcc",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
