@@ -31,7 +31,7 @@ inputs:
   api:
     description: The box API address.
     required: false
-    default: https://xenoci.com/api
+    default: https://api.xenobox.dev/api
 outputs:
   job:
     description: The box job id.
